@@ -1,0 +1,30 @@
+{
+  "name": "proof-not-paper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0 <23"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "selfcheck": "node --test tests/*.test.mjs",
+    "doctor": "node scripts/doctor.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.3",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@supabase/supabase-js": "2.120.0",
+    "server-only": "0.0.1"
+  },
+  "devDependencies": {
+    "eslint": "10.16.0",
+    "eslint-config-next": "16.5.0"
+  }
+}

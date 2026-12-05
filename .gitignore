@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.netlify/
+out/
+.env*
+!.env.example
+*.log
+.DS_Store
+test-results/
+playwright-report/

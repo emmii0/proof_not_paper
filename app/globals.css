@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* Design tokens: see docs/IMPLEMENTATION_PLAN.md §3 (contrast ratios checked there). */
+@theme {
+  --color-ink: #172D26;
+  --color-muted: #4a5a66;
+  --color-paper: #F5F4EE;
+  --color-white: #ffffff;
+  --color-ledger: #173F35;
+  --color-ledger-dark: #10332A;
+  --color-ledger-tint: #e3efea;
+  --color-turmeric: #E5B85C;
+  --color-rule: #6b7a80;
+  --color-amber: #7a4f00;
+  --color-amber-tint: #fbefd3;
+  --color-indigo: #34488a;
+  --color-indigo-tint: #e6eaf6;
+  --color-danger: #a8261d;
+  --color-danger-tint: #fbe9e7;
+
+  --font-sans: system-ui, Arial, sans-serif;
+
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.375rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 2.25rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 2.75rem;
+  --text-3xl--line-height: 1.1;
+}
+
+/* Base styles live in the base layer so Tailwind utilities can override them. */
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    overflow-wrap: break-word; /* long words in big headings must wrap at 320px with text spacing */
+  }
+
+  /* One focus style everywhere; never removed. */
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  a {
+    color: var(--color-ledger);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.brand-mark{display:inline-grid;place-items:center;background:#173F35;color:#fff;border-radius:6px;width:2.1rem;height:2.1rem;margin-right:.45rem;font-weight:800}
+.hero-title{font-family:Georgia,serif;font-weight:500;letter-spacing:-.045em;font-size:clamp(2.5rem,6vw,5rem);line-height:1.02}
+.eyebrow{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--color-ledger)}
+html[data-size="large"]{font-size:125%}
+html[data-size="xl"]{font-size:150%}
+html[data-spacing="true"] body{line-height:1.95;letter-spacing:.025em;word-spacing:.08em}
+html[data-contrast="true"]{--color-ink:#fff;--color-muted:#fff;--color-paper:#000;--color-white:#111;--color-ledger:#ffff75;--color-ledger-dark:#ffec55;--color-ledger-tint:#202020;--color-indigo:#fff;--color-indigo-tint:#202020;--color-rule:#fff;--color-turmeric:#ffff75;--color-amber:#ffff75;--color-amber-tint:#222;--color-danger:#ffb3ae;--color-danger-tint:#222;color:#fff;background:#000}
+html[data-contrast="true"] .bg-ledger,html[data-contrast="true"] .bg-turmeric{color:#000}
+html[data-contrast="true"] :focus-visible{outline-color:#ffff75}
+html[data-focus="true"] .nonessential{display:none!important}
+@media print{header,footer,.no-print,button{display:none!important}main{padding:0!important}body{background:white;color:black}}
+
+.print-evidence{border-top:1px solid var(--color-rule);padding-top:1.5rem}
+@media print{.print-evidence{display:block}html,body{background:white!important;color:black!important}.bg-ledger{background:#eee!important;color:black!important}.grid{display:block!important}main{max-width:none!important}}
